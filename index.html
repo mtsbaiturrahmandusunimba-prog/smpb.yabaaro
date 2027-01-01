@@ -4,273 +4,211 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <Judul>Spanduk SPMB Potret + Canva - YA-BARRO</Judul>
-  <script src="https://cdn.tailwindcss.com"></Naskah>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></Naskah>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></Naskah>
-  <gaya>  #bannerCanvas { lebar: 480px; tinggi: 1120px; posisi: relatif; overflow: tersembunyi; latar belakang: gradien linier (180 derajat, #065f46 0%, #059669 55%, #064e3b 100%); Border: 8px solid #facc15; box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0,35); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  <gaya>  :root {
+ --zamrud: #059669;
+ --zamrud-gelap: #065f46;
+ --sedalam zamrud: #064e3b;
+ --kuning: #facc15;
+ --bg-halaman: #e2e8f0;
+ }
+ * { box-sizing: border-box; } isi { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; latar belakang: var(--bg-page); warna: #0f172a; tampilan: fleksibel; Tinggi minimum: 100VH;
+ } /* Menu Sidebar */ .sidebar { lebar: 360px; lebar minimum: 320px; latar belakang: var(--zamrud-gelap); warna: #ffffff; Bantalan: 20px; overflow-y: otomatis; tampilan: fleksibel; arah fleksibel: kolom;
+ Jarak Jauh: 14Px; box-shadow: 4px 0 18px rgba (0,0,0,0,0,2);
+ } .sidebar h1 { margin: 0 0 4px; ukuran font: 20px; warna: var(--kuning);
+ } .sidebar p.sub { margin: 0; ukuran font: 12px; warna: #d1fae5;
+ } .card { latar belakang: rgba(6, 78, 59, 0.85); Border: 1px rgba padat (250, 204, 21, 0,45); jari-jari batas: 10px; Bantalan: 12px; tampilan: fleksibel; arah fleksibel: kolom;
+ Gap: 8px;
+ } .card-title { font-size: 12px; berat font: 700; warna: var(--kuning); transformasi teks: huruf besar; jarak huruf: 0,04em;
+ } label { font-size: 12px; berat font: 600; tampilan: blok;
+ } input[type="text"], input[type="url"],
+ pilih, textarea { lebar: 100%; bantalan: 8px 10px; radius batas: 6px; Border: 1px solid #cbd5e1; ukuran font: 12px; warna: #0f172a; latar belakang: #ffffff; font-family: warisan;
+ } textarea { ubah ukuran: vertikal; } .row-2 { display: grid;
+ kolom-template-grid: 1fr 1fr;
+ Gap: 8px;
+ } .btn { lebar: 100%; bantalan: 10px 12px; Batas: Tidak ada; radius batas: 8px; berat font: 700; ukuran font: 13px; kursor: penunjuk;
+ } .btn-kuning { latar belakang: var(--kuning); warna: var(--sedalam zamrud); } .btn-putih { latar belakang: #ffffff; warna: var(--sedalam zamrud); } .btn-sm { padding: 7px 10px; ukuran font: 12px; } .status { font-size: 12px; warna: #fef08a; Text-Align: Center; Tinggi minimum: 18px; pemisahan kata: pecah kata;
+ } /* Pratinjau Area */ .preview-area { flex: 1; Bantalan: 24px; tampilan: fleksibel; arah fleksibel: kolom; align-item: center; overflow: otomatis;
+ } .preview-hint { font-size: 12px; warna: #334155; margin-bawah: 12px;
+ } #bannerCanvas { lebar: 480px; Tinggi minimum: 1060px; posisi: relatif; overflow: tersembunyi; latar belakang: gradien linier (180 derajat, #065f46 0%, #059669 55%, #064e3b 100%); Batas: 8px solid var(--kuning); radius batas: 14px; box-shadow: 0 24px 40px rgba(0,0,0,0,0,3);
  } #bgLayer { posisi: absolut;
- sisipan: 0; lebar: 100%; tinggi: 100%; Cocok dengan objek: penutup; z-indeks: 0;
+ sisipan: 0; lebar: 100%; tinggi: 100%; Cocok dengan objek: penutup; tampilan: tidak ada; z-indeks: 0;
  } #overlayTint { posisi: absolut;
- sisipan: 0; z-index: 1; Latar belakang: gradien linier (180 derajat, RGBA (6,78,59,0,65) 0%, RGBA (6,78,59,0,35) 50%, RGBA (6,78,59,0,78) 100%);
- } .canvas-content { position: relate; z-index: 2; tinggi: 100%; tampilan: fleksibel; arah fleksibel: kolom; justify-content: ruang-antara; Bantalan: 24px; warna: #ffffff;
- } .editable:hover { outline: 2px dashed #facc15; kursor: teks;
+ sisipan: 0; z-index: 1; Latar belakang: gradien linier (180 derajat, RGBA (6,78,59,0,68) 0%, RGBA (6,78,59,0,38) 50%, RGBA (6,78,59,0,82) 100%);
+ } .canvas-content { position: relate; z-index: 2; Tinggi minimum: 1044px; Bantalan: 24px; warna: #ffffff; tampilan: fleksibel; arah fleksibel: kolom; justify-content: ruang-antara;
+ Jarak kerja: 16px; Text-Align: Center;
+ } .logo-img { lebar: 96px; tinggi: 96px; object-fit: contain; radius perbatasan: 50%; Batas: 4px solid var(--kuning); Latar belakang: RGBA (6,78,59,0,0,7); Bantalan: 4px; margin: 0 auto 8px; tampilan: blok;
+ } .pill { display: inline-block; latar belakang: var(--kuning); warna: var(--sedalam zamrud); berat font: 900; ukuran font: 12px; bantalan: 4px 14px; radius batas: 999px; margin-bawah: 8px;
+ } .judul-utama { margin: 0; ukuran font: 32px; berat font: 900; warna: #fef08a; bayangan teks: 0 2px 8px rgba(0,0,0,0,0,45);
+ } .gallery { display: grid;
+ Kolom-template-grid: ulang(2, 1fr);
+ Gap: 8px;
+ } .gallery.cols-3 { grid-template-columns: repeat(3, 1fr); } .photo-box {
+ rasio aspek: 16 / 10; radius batas: 8px; overflow: tersembunyi; Batas: 2px solid var(--kuning); Latar belakang: RGBA (0,0,0,0,35);
+ } .photo-box img { lebar: 100%; tinggi: 100%; Cocok dengan objek: penutup; tampilan: blok;
+ } .info-grid { display: grid;
+ kolom-template-grid: 1fr 1fr;
+ Jarak Kerja: 10Px; Text-Align: kiri;
+ } .info-box { latar belakang: rgba(6,78,59,0.85); Border: 1px rgba padat (250,204,21,0,65); jari-jari batas: 10px; Bantalan: 12px; ukuran font: 12px; tinggi garis: 1,55; spasi putih: pra-garis;
+ } .info-title { berat font: 800; warna: var(--kuning); transformasi teks: huruf besar; margin-bawah: 6px; ukuran font: 11px;
+ } .footer-bar { latar belakang: var(--kuning); warna: var(--sedalam zamrud); berat font: 900; ukuran font: 13px; bantalan: 10px 12px; jari-jari batas: 10px;
+ } .editable:hover { outline: 2px dashed var(--yellow); kursor: teks; } @media (lebar maks: 900px) { body { flex-direction: kolom; } .sidebar { lebar: 100%; Tinggi maksimum: Tidak ada; } #bannerCanvas { lebar: 100%; lebar maks: 480px; ketinggian minimum: otomatis; }
  } </gaya>
 </kepala>
-<kelas tubuh="bg-slate-200 text-slate-800 min-h-screen flex-col lg:flex-row">
+<badan>
 
-  <!-- EDITOR PANEL -->
-  <aside class="w-full lg:w-96 bg-emerald-800 text-white p-5 overflow-y-auto lg:h-screen shrink-0 space-y-4 text-sm">
+  <!-- MENU SAMPING -->
+  <aside class="sidebar">
     <divisi>
-      <h1 class="text-xl font-bold text-yellow-400">SPMB Potret + Canva</H1>
-      <p class="text-xs text-emerald-100">Hubungkan desain Canva, edit multi-foto & teks, simpan ke Supabase.</p>
+      <H1>Generator Spanduk SPMB</H1>
+      <p class="sub">Potret • Multi-Foto • Integrasi Canva & Supabase</p>
     </divisi>
 
-    <!-- BLOK AMBIL & EDIT DARI CANVA -->
-    <Div Class="BG-Zamrud-900/80 P-3 Membulat-LG Space-Y-2 Border Border-Kuning-400/60">
-      <label class="block font-semibold text-yellow-300">Desain dari Canva</label>
-      <input id="inCanvaUrl" type="url" placeholder="https://www.canva.com/design/D.../edit" class="w-full p-2 rounded text-slate-900 text-xs">
-      <div class="flex gap-2">
-        <button id="btnOpenCanva" type="button" class="flex-1 bg-yellow-400 hover:bg-yellow-300 text-emerald-950 font-bold py-1.5 round-xs">
-          Buka di Canva
-        </tombol>
-        <label class="flex-1 bg-white hover:bg-slate-100 text-emerald-900 font-bold py-1.5 text-xs text-center cursor-pointer"> Impor PNG Canva <input id="inCanvaPng" type="file" accept="image/*" class="hidden">
+    <div class="kartu">
+      <div class="card-title">1. Desain / Link Canva</divisi>
+      <input id="inCanvaUrl" type="url" placeholder="https://www.canva.com/design/D.../edit" />
+      <div class="baris-2">
+        <button id="btnOpenCanva" type="button" class="btn btn-yellow btn-sm">Buka Canva</tombol>
+        <label class="btn btn-putih btn-sm" style="text-align:center; margin:0;"> Impor PNG Canva <input id="inCanvaPng" type="file" accept="image/*" style="display:none;" />
         </label>
       </divisi>
-      <p id="canvaIdInfo" class="text-[11px] text-emerald-200">ID Desain: belum diisi</p>
+      <div id="canvaIdInfo" class="sub">ID Desain: belum diisi</divisi>
     </divisi>
 
-    <!-- KONTEN TEKS -->
-    <div class="space-y-2">
-      <label class="block font-semibold text-yellow-300">Teks Spanduk (Bisa diedit di kanvas)</label>
-      <input id="inJudul" type="text" value="PENERIMAAN MURID BARU" class="w-full p-2 rounded text-slate-900">
-      <input id="inSub" type="text" value="TP 2027/2028" class="w-full p-2 text-slate-900">
-      <textarea id="inSyarat" rows="3" class="w-full p-2 text-slate-900 text-xs">• Fotokopi KK & Akta Kelahiran
+    <div class="kartu">
+      <div class="card-title">2. Teks Spanduk</divisi>
+      <label>Judul Utama</label>
+      <input id="inJudul" type="text" value="PENERIMAAN MURID BARU" />
+      <label>Tahun Ajaran</label>
+      <input id="inSub" type="text" value="TP 2027/2028" />
+      <label>Syarat Pendaftaran</label>
+      <textarea id="inSyarat" rows="3">• Fotokopi KK & Akta Kelahiran
 • Pas Foto 3x4 (4 lembar)
 • Fotokopi Rapor / Ijazah Terakhir</area teks>
-      <textarea id="inFasilitas" rows="3" class="w-full p-2 round-slate-900 text-xs">• Ruang Kelas Nyaman & Digital
+      <label>Fasilitas & Kegiatan</label>
+      <textarea id="inFasilitas" rows="3">• Ruang Kelas Nyaman & Digital
 • Ekstrakurikuler & Pembinaan Karakter
 • Tenaga Pendidik Berpengalaman</area teks>
-      <input id="inKontak" type="text" value="WA: 0812-XXXX-XXXX | Jl. Pendidikan No. 1" class="w-full p-2 round-slate-900 text-xs">
+      <label>Kontak & Alamat</label>
+      <input id="inKontak" type="text" value="WA: 0812-XXXX-XXXX | Jl. Pendidikan No. 1" />
     </divisi>
 
-    <!-- LOGO & MULTI-FOTO -->
-    <div class="space-y-2">
-      <label class="block font-semibold text-yellow-300">Logo & Banyak Foto</label>
-      <input id="inLogo" type="file" accept="image/*" class="w-full text-xs">
-      <input id="inFotos" type="file" accept="image/*" multiple class="w-full text-xs">
-      <pilih id="layoutSelect" class="w-full p-2 text-slate-900 text-xs">
-        <option value="grid-cols-2">Grid 2 Kolom</opsi>
-        <option value="grid-cols-3">Grid 3 Kolom</option>
-      </select>
-    </div>
+    <div class="kartu">
+      <div class="card-title">3. Logo & Multi-Foto</divisi>
+      <label>Logo Lembaga (PNG)</label>
+      <input id="inLogo" type="file" accept="image/*" />
+      <label>Foto Kegiatan (bisa pilih banyak)</label>
+      <input id="inFotos" type="file" accept="image/*" multiple />
+      <label>Kolom Galeri Foto</label>
+      <pilih id="layoutSelect">
+        <option value="2">2 Kolom</opsi>
+        <option value="3">3 Kolom</opsi>
+      </pilih>
+    </divisi>
 
-    <!-- AKSI -->
-    <div class="space-y-2 pt-1">
-      <button id="btnSaveDB" type="button" class="w-full bg-yellow-400 hover:bg-yellow-300 text-emerald-950 font-bold py-2 rounded">
-        Simpan ke Supabase
-      </button>
-      <button id="btnDownload" type="button" class="w-full bg-white hover:bg-slate-100 text-emerald-900 font-bold py-2 rounded">
-        Download PNG
-      </button>
-      <p id="statusMsg" class="text-xs text-yellow-200 text-center min-h-[18px]"></p>
-    </div>
-  </aside>
+    <div class="kartu">
+      <button id="btnSaveDB" type="button" class="btn btn-yellow">Simpan ke Supabase</tombol>
+      <button id="btnDownload" type="button" class="btn btn-white">Unduh PNG</tombol>
+      <div id="statusMsg" class="status"></divisi>
+    </divisi>
+  </tersisih>
 
-  <!-- PREVIEW PORTRAIT -->
-  <main class="flex-1 p-6 flex flex-col items-center overflow-auto">
+  <!-- PRATINJAU AREA -->
+  <main class="area pratinjau">
+    <div class="preview-hint">Klik teks pada spanduk untuk mengedit langsung.</divisi>
     <div id="bannerCanvas">
-      <img id="bgLayer" src="" alt="" class="hidden">
-      <div id="overlayTint"></div>
-
+      <img id="bgLayer" alt="Background Canva" />
+      <div id="overlayTint"></divisi>
       <div class="canvas-content">
-        <div class="flex flex-col items-center text-center">
-          <img id="outLogo" src="https://via.placeholder.com/110/facc15/064e3b?text=YB" alt="Logo"
-               class="w-24 h-24 object-contain rounded-full border-4 border-yellow-400 bg-emerald-950/50 p-1 mb-2">
-          <div id="outSub" contenteditable="true" class="editable bg-yellow-400 text-emerald-950 px-4 py-0.5 rounded-full text-xs font-black mb-2">
-            TP 2027/2028
-          </div>
-          <h2 id="outJudul" contenteditable="true" class="editable text-3xl font-black text-yellow-300 drop-shadow">
-            PENERIMAAN MURID BARU
-          </h2>
-        </div>
+        <divisi>
+          <img id="outLogo" class="logo-img" alt="Logo" />
+          <div id="outSub" contenteditable="true" class="editable pill">TP 2027/2028</divisi>
+          <h2 id="outJudul" contenteditable="true" class="editable judul-utama">PENERIMAAN MURID BARU</H2>
+        </divisi>
 
-        <div id="photoGallery" class="grid grid-cols-2 gap-2 my-2">
-          <div class="aspect-video rounded-lg overflow-hidden border-2 border-yellow-400 bg-black/30">
-            <img src="https://via.placeholder.com/300x180/047857/ffffff?text=Foto+1" class="w-full h-full object-cover">
-          </div>
-          <div class="aspect-video rounded-lg overflow-hidden border-2 border-yellow-400 bg-black/30">
-            <img src="https://via.placeholder.com/300x180/065f46/ffffff?text=Foto+2" class="w-full h-full object-cover">
-          </div>
-        </div>
+        <div id="photoGallery" class="gallery"></divisi>
 
-        <div class="space-y-2.5 text-xs">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-emerald-950/75 p-3 rounded-lg border border-yellow-400/60">
-              <div class="font-bold text-yellow-300 mb-1 uppercase">Syarat Pendaftaran</div>
-              <div id="outSyarat" contenteditable="true" class="editable whitespace-pre-line leading-relaxed">• Fotokopi KK & Akta Kelahiran
+        <divisi>
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="info-title">Syarat Pendaftaran</divisi>
+              <div id="outSyarat" contenteditable="true" class="editable">• Fotokopi KK & Akta Kelahiran
 • Pas Foto 3x4 (4 lembar)
-• Fotokopi Rapor / Ijazah Terakhir</div>
-            </div>
-            <div class="bg-emerald-950/75 p-3 rounded-lg border border-yellow-400/60">
-              <div class="font-bold text-yellow-300 mb-1 uppercase">Fasilitas & Kegiatan</div>
-              <div id="outFasilitas" contenteditable="true" class="editable whitespace-pre-line leading-relaxed">• Ruang Kelas Nyaman & Digital
+• Fotokopi Rapor / Ijazah Terakhir</divisi>
+            </divisi>
+            <div class="info-box">
+              <div class="info-title">Fasilitas & Kegiatan</divisi>
+              <div id="outFasilitas" contenteditable="true" class="editable">• Ruang Kelas Nyaman & Digital
 • Ekstrakurikuler & Pembinaan Karakter
-• Tenaga Pendidik Berpengalaman</div>
-            </div>
-          </div>
+• Tenaga Pendidik Berpengalaman</divisi>
+            </divisi>
+          </divisi>
+          <div class="footer-bar" style="margin-top:10px;">
+            <span id="outKontak" contenteditable="true" class="editable">WA: 0812-XXXX-XXXX | Jl. Pendidikan No. 1</bentang>
+          </divisi>
+        </divisi>
+      </divisi>
+    </divisi>
+  </utama>
 
-          <div class="bg-yellow-400 text-emerald-950 font-black text-center py-2 px-3 rounded-lg">
-            <span id="outKontak" contenteditable="true" class="editable">WA: 0812-XXXX-XXXX | Jl. Pendidikan No. 1</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    const SUPABASE_URL = 'https://gsbvbqwrfwmsfjnxvmcg.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_9RPtrxpF-58EBBom-JxgyA_FPc3NWs4';
-    const sb = SUPABASE_URL.startsWith('http')
-      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
-    const statusEl = document.getElementById('statusMsg');
-    const canvaUrlInput = document.getElementById('inCanvaUrl');
-    const canvaIdInfo = document.getElementById('canvaIdInfo');
-    let canvaDesignId = null;
-    let canvaPngFile = null;
-    let logoFile = null;
-    let fotoFiles = [];
-    let fotoDataUrls = [];
-
-    function extractCanvaId(url) {
-      const match = url.match(/\/design\/([A-Za-z0-9_-]+)/);
-      return match ? match[1] : null;
-    }
-
-    canvaUrlInput.addEventListener('input', () => {
-      canvaDesignId = extractCanvaId(canvaUrlInput.value.trim());
-      canvaIdInfo.textContent = canvaDesignId ? `ID Desain: ${canvaDesignId}` : 'ID Desain: belum terdeteksi';
-    });
-
-    document.getElementById('btnOpenCanva').addEventListener('click', () => {
-      const url = canvaUrlInput.value.trim();
-      if (!url.startsWith('https://www.canva.com/')) {
-        statusEl.textContent = 'Masukkan URL desain Canva yang valid.';
-        return;
-      }
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-
-    document.getElementById('inCanvaPng').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      canvaPngFile = file;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const bg = document.getElementById('bgLayer');
-        bg.src = ev.target.result;
-        bg.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    const syncText = (inId, outId) => {
-      document.getElementById(inId).addEventListener('input', (e) => {
-        document.getElementById(outId).textContent = e.target.value;
-      });
-    };
-    syncText('inJudul', 'outJudul');
-    syncText('inSub', 'outSub');
-    syncText('inSyarat', 'outSyarat');
-    syncText('inFasilitas', 'outFasilitas');
-    syncText('inKontak', 'outKontak');
-
-    document.getElementById('inLogo').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      logoFile = file;
-      const reader = new FileReader();
-      reader.onload = (ev) => document.getElementById('outLogo').src = ev.target.result;
-      reader.readAsDataURL(file);
-    });
-
-    function renderPhotos() {
-      const gallery = document.getElementById('photoGallery');
-      gallery.className = `grid ${document.getElementById('layoutSelect').value} gap-2 my-2`;
-      if (!fotoDataUrls.length) return;
-      gallery.innerHTML = fotoDataUrls.map((src) => `
-        <div class="aspect-video rounded-lg overflow-hidden border-2 border-yellow-400 bg-black/30">
-          <img src="${src}" class="w-full h-full object-cover">
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('layoutSelect').addEventListener('change', renderPhotos);
-    document.getElementById('inFotos').addEventListener('change', (e) => {
-      Array.from(e.target.files).forEach((file) => {
-        fotoFiles.push(file);
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          fotoDataUrls.push(ev.target.result);
-          renderPhotos();
-        };
-        reader.readAsDataURL(file);
-      });
-    });
-
-    async function uploadAsset(file, prefix) {
-      if (!sb || !file) return null;
-      const ext = file.name.split('.').pop();
-      const path = `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
-      const { error } = await sb.storage.from('spanduk-assets').upload(path, file);
-      if (error) throw error;
-      return sb.storage.from('spanduk-assets').getPublicUrl(path).data.publicUrl;
-    }
-
-    document.getElementById('btnSaveDB').addEventListener('click', async () => {
-      if (!sb) {
-        statusEl.textContent = 'Isi SUPABASE_URL & ANON_KEY dulu.';
-        return;
-      }
-      statusEl.textContent = 'Menyimpan ke Supabase...';
-      try {
-        const bgUrl = await uploadAsset(canvaPngFile, 'canva-bg');
-        const logoUrl = await uploadAsset(logoFile, 'logo');
-        const fotoUrls = [];
-        for (const f of fotoFiles) {
-          const u = await uploadAsset(f, 'foto');
-          if (u) fotoUrls.push(u);
-        }
-
-        const { error } = await sb.from('spanduk_spmb').insert([{
-          nama_template: document.getElementById('outJudul').textContent,
-          orientasi: 'portrait',
-          canva_design_id: canvaDesignId,
-          canva_url: canvaUrlInput.value.trim() || null,
-          bg_url: bgUrl,
-          judul: document.getElementById('outJudul').textContent,
-          sub_judul: document.getElementById('outSub').textContent,
-          syarat_pendaftaran: document.getElementById('outSyarat').textContent,
-          fasilitas: document.getElementById('outFasilitas').textContent,
-          kontak_info: document.getElementById('outKontak').textContent,
-          logo_url: logoUrl,
-          foto_urls: fotoUrls
-        }]);
-        if (error) throw error;
-        statusEl.textContent = 'Tersimpan di Supabase!';
-      } catch (err) {
-        statusEl.textContent = 'Error: ' + err.message;
-      }
-    });
-
-    document.getElementById('btnDownload').addEventListener('click', async () => {
-      const canvas = await html2canvas(document.getElementById('bannerCanvas'), { scale: 2, useCORS: true });
-      const link = document.createElement('a');
-      link.download = 'spanduk-spmb-canva.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    });
-  </script>
-</body>
-</html>
+  <Naskah>  const statusEl = document.getElementById('statusMsg'); window.onerror = (msg) => { statusEl.textContent = 'Error JS: ' + msg; };  SVG placeholder lokal (anti gagal/blokir) const makeSvg = (label, bg = '#047857', fg = '#facc15') => 'data:image/svg+xml;utf8,' + encodeURIComponent( '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250">
+ <rect width="100%" height="100%" fill="${bg}"/>
+ <teks x="50%" y="52%" dominant-baseline="tengah" jangkar teks="tengah"
+ fill="${fg}" font-family="Arial,sans-serif" font-size="26" font-weight="bold">${label}</text>
+ </svg>'); document.getElementById('outLogo').src = makeSvg('YB', '#064e3b', '#facc15'); biarkan fotoFiles = []; biarkan fotoDataUrls = [makeSvg('FOTO 1'), makeSvg('FOTO 2'), makeSvg('FOTO 3'), makeSvg('FOTO 4')]; biarkan logoFile = null; biarkan canvaPngFile = null; biarkan canvaDesignId = null; fungsi renderGallery() { const gallery = document.getElementById('photoGallery'); const cols = document.getElementById('layoutSelect').value; 
+ gallery.className = cols === '3' ? 'Galeri Cols-3' : 'Galeri';
+ gallery.innerHTML = fotoDataUrls.map((src) => '<div class="photo-box"><img src="${src}" alt="Kegiatan" /></div>' ).join('');
+ }
+ renderGallery();  Konfigurasi Supabase (pertahankan nilai dari js/config.js jika ada) const SUPABASE_URL = window. SUPABASE_URL || 'https://gsbvbqwrfwmsfjnxvmcg.supabase.co'; konst SUPABASE_ANON_KEY = jendela. SUPABASE_ANON_KEY || 'sb_publishable_9RPtrxpF-58EBBom-JxgyA_FPc3NWs4'; const sb = (window.supabase && SUPABASE_URL.startsWith('http'))
+ ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+ : null; const bind = (inId, outId) => { document.getElementById(inId).addEventListener('input', (e) => { document.getElementById(outId).textContent = e.target.value; 
+ });
+ };
+ bind('inJudul', 'outJudul');
+ bind('inSub', 'outSub');
+ bind('inSyarat', 'outSyarat');
+ bind('inFasilitas', 'outFasilitas');
+ bind('inKontak', 'outKontak'); document.getElementById('inCanvaUrl').addEventListener('input', (e) => { const m = e.target.value.trim().match(/\/design\/([A-Za-z0-9_-]+)/);
+ canvaDesignId = m ? m[1] : null; document.getElementById('canvaIdInfo').textContent =
+ canvaDesignId ? 'ID Desain: ${canvaDesignId}' : 'ID Desain: belum terdeteksi';
+ }); <b182&gt;</b182>document.getElementById('btnOpenCanva').addEventListener('click', () => { const url = document.getElementById('inCanvaUrl').value.trim();  if (!url.startsWith('https://www.canva.com/')) {
+ statusEl.textContent = 'Masukkan URL Canva yang valid.'; kembali;
+ } window.open(url, '_blank', 'noopener,noreferrer');
+ }); document.getElementById('inCanvaPng').addEventListener('change', (e) => { const f = e.target.files[0]; jika (!f) kembali;
+ canvaPngFile = f; const r = FileReader baru();
+ r.onload = (ev) => { const bg = document.getElementById('bgLayer');
+ bg.src = ev.target.hasil;
+ bg.style.display = 'block';
+ };
+ r.readAsDataURL(f);
+ }); document.getElementById('inLogo').addEventListener('change', (e) => { const f = e.target.files[0]; jika (!f) kembali;
+ logoFile = f; const r = FileReader baru();
+ r.onload = (ev) => { document.getElementById('outLogo').src = ev.target.result; }; 
+ r.readAsDataURL(f);
+ }); document.getElementById('layoutSelect').addEventListener('change', renderGallery); document.getElementById('inFotos').addEventListener('change', (e) => { const files = Array.from(e.target.files); jika (!files.length) kembali;
+ fotoFiles = fotoFiles.concat(files);
+ fotoDataUrls = [];
+ files.forEach((f) => { const r = FileReader baru();
+ r.onload = (ev) => {
+ fotoDataUrls.push(ev.target.result);
+ renderGallery();
+ };
+ r.readAsDataURL(f);
+ });
+ }); fungsi async  uploadAsset(file, prefix) { if (!sb || !file) mengembalikan null; const ext = file.name.split('.'). pop(); const path = '${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}'; const { error } = tunggu sb.storage.from('spanduk-assets').upload(path, file); jika (kesalahan) kesalahan lemparan; kembalikan sb.storage.from('spanduk-assets').getPublicUrl(path).data.publicUrl;
+ } document.getElementById('btnSaveDB').addEventListener('click', async () => { if (!sb) { statusEl.textContent = 'Isi SUPABASE_URL & ANON_KEY dulu.';  kembali; }
+ statusEl.textContent = 'Menyimpan...'; coba { const bgUrl = tunggu uploadAsset(canvaPngFile, 'canva-bg'); const logoUrl = menunggu uploadAsset(logoFile, 'logo'); const fotoUrls = []; untuk (const f dari fotoFiles) { const u = tunggu uploadAsset(f, 'foto'); jika (u) fotoUrls.push(u);
+ } const { error } = await sb.from('spanduk_spmb').insert([{ nama_template: document.getElementById('outJudul').textContent, orientasi: 'portrait', canva_design_id: canvaDesignId, canva_url: document.getElementById('inCanvaUrl').value.trim() || null, bg_url: bgUrl, judul: document.getElementById('outJudul').textContent, sub_judul: document.getElementById('outSub').textContent, syarat_pendaftaran: document.getElementById('outSyarat').textContent, fasilitas: document.getElementById('outFasilitas' ).textContent, kontak_info: document.getElementById('outKontak').textContent, logo_url: logoUrl, foto_urls: fotoUrls 
+ }]); jika (kesalahan) kesalahan lemparan;
+ statusEl.textContent = 'Tersimpan di Supabase!';
+ } tangkap (err) {
+ statusEl.textContent = 'Error: ' + err.message;
+ }
+ }); document.getElementById('btnDownload').addEventListener('click', async () => { if (!window.html2canvas) { statusEl.textContent = 'html2canvas belum termuat.'; kembali; } const canvas = await window.html2canvas(document.getElementById('bannerCanvas'), { scale: 2, useCORS: true }); const a = document.createElement('a');
+ a.download = 'spanduk-spmb-portrait.png';
+ a.href = canvas.toDataURL('image/png');
+ a.klik();
+ }); </Naskah>
+</badan>
+</HTML>
