@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Spanduk SPMB - YA-BARRO</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- html2canvas untuk Export PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    /* Tema Spanduk */
+    .theme-emerald {
+      background: linear-gradient(135deg, #065f46 0%, #059669 55%, #047857 100%);
+      color: #ffffff;
+      border: 8px solid #facc15;
+    }
+    .theme-royal {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #1e40af 100%);
+      color: #ffffff;
+      border: 8px solid #fbbf24;
+    }
+    .theme-modern {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+      color: #f8fafc;
+      border: 8px solid #10b981;
+    }
+    .theme-bright {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 40%, #dcfce7 100%);
+      color: #064e3b;
+      border: 8px solid #059669;
+    }
+    .badge-accent {
+      background-color: #facc15;
+      color: #064e3b;
+    }
+    .theme-bright .badge-accent {
+      background-color: #059669;
+      color: #ffffff;
+    }
+    /* Canvas Spanduk Rasio Landscape 3:1 (Standar 300x100 cm) */
+    #bannerCanvas {
+      width: 1050px;
+      height: 350px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .editable:hover {
+      outline: 2px dashed #facc15;
+      cursor: text;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col lg:flex-row">
+
+  <!-- PANEL EDITOR (KIRI) -->
+  <aside class="w-full lg:w-96 bg-emerald-800 text-white p-5 overflow-y-auto h-auto lg:h-screen shadow-xl">
+    <h1 class="text-xl font-bold text-yellow-400 mb-1">Editor Spanduk SPMB</h1>
+    <p class="text-xs text-emerald-100 mb-4">Edit teks langsung di form atau klik teks pada spanduk.</p>
+
+    <div class="space-y-4 text-sm">
+      <!-- Pilihan Desain -->
+      <div>
+        <label class="block font-semibold mb-1 text-yellow-300">Pilihan Tema Desain</label>
+        <select id="themeSelect" class="w-full p-2 rounded text-slate-900 font-medium">
+          <option value="theme-emerald">Emerald & Kuning (Branding Utama)</option>
+          <option value="theme-royal">Biru Royal & Emas</option>
+          <option value="theme-modern">Modern Dark & Emerald</option>
+          <option value="theme-bright">Cerah Kuning & Hijau</option>
+        </select>
+      </div>
+
+      <!-- Nama & Judul -->
+      <div>
+        <label class="block font-semibold mb-1">Judul Utama</label>
+        <input id="inJudul" type="text" value="PENERIMAAN MURID BARU" class="w-full p-2 rounded text-slate-900">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block font-semibold mb-1">Tahun Ajaran</label>
+          <input id="inSub" type="text" value="TP 2027/2028" class="w-full p-2 rounded text-slate-900">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Ukuran Font Judul</label>
+          <input id="inFontSize" type="range" min="24" max="54" value="36" class="w-full">
+        </div>
+      </div>
+
+      <!-- Upload Foto -->
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block font-semibold mb-1 text-xs">Upload Logo (PNG)</label>
+          <input id="inLogo" type="file" accept="image/*" class="w-full text-xs">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1 text-xs">Upload Foto Kegiatan</label>
+          <input id="inFoto" type="file" accept="image/*" class="w-full text-xs">
+        </div>
+      </div>
+
+      <!-- Konten Kotak -->
+      <div>
+        <label class="block font-semibold mb-1">Syarat Pendaftaran (pisahkan baris)</label>
+        <textarea id="inSyarat" rows="3" class="w-full p-2 rounded text-slate-900 text-xs">• Fotokopi KK & Akta Kelahiran
+• Pas Foto 3x4 (4 lembar)
+• Fotokopi Rapor/Ijazah Terakhir</textarea>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Fasilitas & Kegiatan</label>
+        <textarea id="inFasilitas" rows="3" class="w-full p-2 rounded text-slate-900 text-xs">• Ruang Kelas Nyaman & Ber-AC
+• Ekstrakurikuler Pramuka & Olahraga
+• Pembelajaran Berbasis Digital</textarea>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Kontak & Alamat</label>
+        <input id="inKontak" type="text" value="Info: 0812-XXXX-XXXX | Jl. Pendidikan No. 1" class="w-full p-2 rounded text-slate-900 text-xs">
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="pt-2 space-y-2">
+        <button id="btnSaveDB" class="w-full bg-yellow-400 hover:bg-yellow-300 text-emerald-950 font-bold py-2 rounded shadow">
+          Simpan ke Supabase
+        </button>
+        <button id="btnDownload" class="w-full bg-white hover:bg-slate-100 text-emerald-900 font-bold py-2 rounded shadow">
+          Download PNG (Siap Cetak)
+        </button>
+        <p id="statusMsg" class="text-xs text-center text-yellow-200 min-h-[16px]"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- AREA PREVIEW SPANDUK (KANAN) -->
+  <main class="flex-1 p-6 flex flex-col items-center justify-center overflow-x-auto">
+    <div class="mb-3 text-sm text-slate-600">
+      Preview Spanduk (Rasio <strong>3 : 1</strong> — Ideal untuk cetak ukuran 3m × 1m)
+    </div>
+
+    <!-- KANVAS SPANDUK -->
+    <div id="bannerCanvas" class="theme-emerald rounded-lg flex flex-col justify-between p-5">
+      <!-- Baris Atas: Logo + Judul + Foto -->
+      <div class="flex items-center justify-between gap-4 h-full">
+        
+        <!-- Kiri: Logo & Identitas -->
+        <div class="flex items-center gap-3 w-[32%]">
+          <img id="outLogo" src="https://via.placeholder.com/110/facc15/064e3b?text=LOGO" 
+               alt="Logo" class="w-24 h-24 object-contain bg-white/10 rounded-full p-1 border-2 border-yellow-400">
+          <div>
+            <div contenteditable="true" id="outNama" class="editable text-2xl font-black tracking-wide leading-tight">YA-BARRO</div>
+            <div contenteditable="true" id="outTagline" class="editable text-xs font-semibold tracking-widest opacity-90">DUNIA PENDIDIKAN</div>
+            <div id="outSub" contenteditable="true" class="editable badge-accent inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-extrabold">
+              TP 2027/2028
+            </div>
+          </div>
+        </div>
+
+        <!-- Tengah: Judul + Info Box -->
+        <div class="flex-1 flex flex-col justify-center">
+          <h2 id="outJudul" contenteditable="true" class="editable font-black tracking-tight leading-none mb-3 text-yellow-300 drop-shadow" style="font-size: 36px;">
+            PENERIMAAN MURID BARU
+          </h2>
+          
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-black/25 backdrop-blur-sm p-2.5 rounded border border-white/20">
+              <div class="font-bold text-yellow-300 mb-1 uppercase">Syarat Pendaftaran</div>
+              <div id="outSyarat" contenteditable="true" class="editable whitespace-pre-line leading-relaxed">• Fotokopi KK & Akta Kelahiran
+• Pas Foto 3x4 (4 lembar)
+• Fotokopi Rapor/Ijazah Terakhir</div>
+            </div>
+            <div class="bg-black/25 backdrop-blur-sm p-2.5 rounded border border-white/20">
+              <div class="font-bold text-yellow-300 mb-1 uppercase">Fasilitas & Kegiatan</div>
+              <div id="outFasilitas" contenteditable="true" class="editable whitespace-pre-line leading-relaxed">• Ruang Kelas Nyaman & Ber-AC
+• Ekstrakurikuler Pramuka & Olahraga
+• Pembelajaran Berbasis Digital</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Foto Kegiatan / Siswa -->
+        <div class="w-[22%] h-56 flex items-center justify-center">
+          <div class="w-full h-full rounded-xl overflow-hidden border-4 border-yellow-400 shadow-lg bg-white/10">
+            <img id="outFoto" src="https://via.placeholder.com/240x240/047857/ffffff?text=FOTO+KEGIATAN" 
+                 alt="Foto Kegiatan" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Kontak -->
+      <div class="mt-3 pt-2 border-t border-white/30 flex justify-between items-center text-sm font-bold">
+        <span contenteditable="true" id="outKontak" class="editable">Info: 0812-XXXX-XXXX | Jl. Pendidikan No. 1</span>
+        <span class="badge-accent px-3 py-0.5 rounded text-xs">DAFTAR SEKARANG</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // === KONFIGURASI SUPABASE ===
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const sb = (SUPABASE_URL.startsWith('http')) 
+      ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) 
+      : null;
+
+    // Bind elemen input -> preview
+    const bindText = (inId, outId) => {
+      document.getElementById(inId).addEventListener('input', (e) => {
+        document.getElementById(outId).textContent = e.target.value;
+      });
+    };
+    bindText('inJudul', 'outJudul');
+    bindText('inSub', 'outSub');
+    bindText('inSyarat', 'outSyarat');
+    bindText('inFasilitas', 'outFasilitas');
+    bindText('inKontak', 'outKontak');
+
+    // Ganti tema
+    document.getElementById('themeSelect').addEventListener('change', (e) => {
+      const canvas = document.getElementById('bannerCanvas');
+      canvas.className = `${e.target.value} rounded-lg flex flex-col justify-between p-5`;
+    });
+
+    // Ukuran font judul
+    document.getElementById('inFontSize').addEventListener('input', (e) => {
+      document.getElementById('outJudul').style.fontSize = e.target.value + 'px';
+    });
+
+    // Preview & Upload Gambar
+    let logoFile = null, fotoFile = null;
+    const handleImage = (inputId, imgId, setter) => {
+      document.getElementById(inputId).addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        setter(file);
+        const reader = new FileReader();
+        reader.onload = (ev) => document.getElementById(imgId).src = ev.target.result;
+        reader.readAsDataURL(file);
+      });
+    };
+    handleImage('inLogo', 'outLogo', (f) => logoFile = f);
+    handleImage('inFoto', 'outFoto', (f) => fotoFile = f);
+
+    async function uploadToStorage(file, prefix) {
+      if (!sb || !file) return null;
+      const ext = file.name.split('.').pop();
+      const path = `${prefix}-${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from('spanduk-assets').upload(path, file);
+      if (error) throw error;
+      const { data } = sb.storage.from('spanduk-assets').getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    // Simpan ke Supabase
+    document.getElementById('btnSaveDB').addEventListener('click', async () => {
+      const status = document.getElementById('statusMsg');
+      if (!sb) {
+        status.textContent = 'Isi SUPABASE_URL & ANON_KEY terlebih dahulu.';
+        return;
+      }
+      status.textContent = 'Menyimpan...';
+      try {
+        const logoUrl = await uploadToStorage(logoFile, 'logo');
+        const fotoUrl = await uploadToStorage(fotoFile, 'foto');
+
+        const payload = {
+          nama_template: document.getElementById('outJudul').textContent,
+          tema: document.getElementById('themeSelect').value,
+          judul: document.getElementById('outJudul').textContent,
+          sub_judul: document.getElementById('outSub').textContent,
+          nama_lembaga: document.getElementById('outNama').textContent,
+          tagline: document.getElementById('outTagline').textContent,
+          syarat_pendaftaran: document.getElementById('outSyarat').textContent,
+          fasilitas: document.getElementById('outFasilitas').textContent,
+          kontak_info: document.getElementById('outKontak').textContent,
+          ukuran_font_judul: parseInt(document.getElementById('inFontSize').value),
+        };
+        if (logoUrl) payload.logo_url = logoUrl;
+        if (fotoUrl) payload.foto_utama_url = fotoUrl;
+
+        const { error } = await sb.from('spanduk_spmb').insert([payload]);
+        if (error) throw error;
+        status.textContent = 'Berhasil disimpan ke Supabase!';
+      } catch (err) {
+        status.textContent = 'Gagal: ' + err.message;
+      }
+    });
+
+    // Download PNG Resolusi Tinggi (Scale 3x untuk cetak tajam)
+    document.getElementById('btnDownload').addEventListener('click', async () => {
+      const canvasEl = document.getElementById('bannerCanvas');
+      const canvas = await html2canvas(canvasEl, { scale: 3, useCORS: true });
+      const link = document.createElement('a');
+      link.download = 'spanduk-spmb.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>
